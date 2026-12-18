@@ -17,8 +17,22 @@ A real-time Speech-to-Text web application supporting **Hindi**, **English**, an
 
 ## Architecture
 
-- **Local:** Browser ↔ Node.js (`localhost:3000`) ↔ `whisper-server` (`localhost:8178`, Whisper `large-v3-turbo`) + Neon PostgreSQL.
-- **Deployed (Hybrid Free Tier):** Browser ↔ Render Web Service (`https://vaani-speech-to-text-lt00.onrender.com`) ↔ Neon PostgreSQL, with audio chunks forwarded over HTTPS via Cloudflare Tunnel (`WHISPER_CPP_URL`) to `whisper-server` running locally.
+**Local:**
+```mermaid
+flowchart LR
+    B["Browser"] <-->|"WebSockets + UI"| N["Node.js (:3000)"]
+    N <-->|"SQL"| DB["Neon PostgreSQL"]
+    N <-->|"HTTP (:8178)"| W["whisper-server (Whisper Turbo)"]
+```
+
+**Deployed (Hybrid Free Tier):**
+```mermaid
+flowchart LR
+    B["Browser"] <-->|"WebSockets + UI"| R["Render Web Service"]
+    R <-->|"SQL"| DB["Neon PostgreSQL"]
+    R <-->|"HTTPS (WHISPER_CPP_URL)"| CF["Cloudflare Tunnel"]
+    CF <-->|"localhost:8178"| W["Local Mac: whisper-server"]
+```
 
 ## Quick Start
 
