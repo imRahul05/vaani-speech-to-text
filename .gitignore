@@ -6,3 +6,4 @@ models/*.part
 vendor/
 *.log
 .DS_Store
+models/.whisper-server-*.json
