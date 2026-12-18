@@ -96,9 +96,11 @@ export function createServerManager(cfg, { spawn = nodeSpawn, fetchImpl = fetch,
     detail = d;
   };
 
+  const authHeaders = cfg.secret ? { 'x-whisper-secret': cfg.secret } : undefined;
+
   async function healthy() {
     try {
-      const res = await fetchImpl(`${baseUrl}/health`, { signal: AbortSignal.timeout(2000) });
+      const res = await fetchImpl(`${baseUrl}/health`, { headers: authHeaders, signal: AbortSignal.timeout(2000) });
       return res.status === 200;
     } catch {
       return false;
@@ -285,6 +287,7 @@ export function createWhisperCppProvider(sttConfig, deps = {}) {
       try {
         res = await fetchImpl(`${manager.baseUrl}/inference`, {
           method: 'POST',
+          headers: cfg.secret ? { 'x-whisper-secret': cfg.secret } : undefined,
           body: form,
           signal: AbortSignal.timeout(cfg.requestTimeoutMs),
         });

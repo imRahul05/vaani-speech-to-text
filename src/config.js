@@ -86,6 +86,7 @@ export function loadConfig() {
       whisperCpp: {
         // Use an already-running whisper.cpp server, or leave empty to let the app start one.
         url: str('WHISPER_CPP_URL'),
+        secret: str('WHISPER_CPP_SECRET'),
         bin: str('WHISPER_CPP_BIN'),
         model: str('WHISPER_CPP_MODEL', './models/ggml-large-v3-turbo-q8_0.bin'),
         host: str('WHISPER_CPP_HOST', '127.0.0.1'),
