@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Vaani: live speech to text for Hindi, English and Hinglish." />
+    <meta name="theme-color" content="#0b0b12" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Vaani · Live speech to text</title>
+    <script>
+      // Set the theme before first paint so there is no flash.
+      try {
+        const t = localStorage.getItem('vaani-theme');
+        const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-Csa0TSxP.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-RrMgxwO9.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

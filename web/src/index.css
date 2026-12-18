@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --color-brand-50: oklch(0.97 0.02 290);
+  --color-brand-100: oklch(0.93 0.05 290);
+  --color-brand-300: oklch(0.8 0.12 290);
+  --color-brand-400: oklch(0.72 0.17 290);
+  --color-brand-500: oklch(0.64 0.21 290);
+  --color-brand-600: oklch(0.56 0.22 290);
+  --color-brand-700: oklch(0.48 0.2 290);
+  --color-aqua-400: oklch(0.8 0.13 210);
+  --color-aqua-500: oklch(0.72 0.14 215);
+  --animate-word-in: word-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes word-in {
+    from { opacity: 0; filter: blur(6px); transform: translateY(0.35em); }
+    to { opacity: 1; filter: blur(0); transform: none; }
+  }
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+  @keyframes aurora {
+    0% { transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1); }
+    50% { transform: translate3d(5%, 3%, 0) rotate(12deg) scale(1.12); }
+    100% { transform: translate3d(-3%, 6%, 0) rotate(-8deg) scale(0.96); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: oklch(0.985 0.004 290);
+    --panel: oklch(1 0 0 / 0.72);
+    --panel-solid: oklch(1 0 0);
+    --line: oklch(0.2 0.02 290 / 0.09);
+    --fg: oklch(0.2 0.02 285);
+    --muted: oklch(0.5 0.02 285);
+  }
+  .dark {
+    color-scheme: dark;
+    --bg: oklch(0.14 0.015 285);
+    --panel: oklch(0.2 0.018 285 / 0.62);
+    --panel-solid: oklch(0.19 0.018 285);
+    --line: oklch(1 0 0 / 0.08);
+    --fg: oklch(0.96 0.005 285);
+    --muted: oklch(0.7 0.015 285);
+  }
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--color-brand-500) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@utility panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+@utility text-muted {
+  color: var(--muted);
+}
+@utility border-line {
+  border-color: var(--line);
+}
+@utility bg-solid {
+  background: var(--panel-solid);
+}
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-brand-500), var(--color-aqua-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility skeleton {
+  background: linear-gradient(90deg, var(--line) 25%, color-mix(in oklch, var(--line) 40%, transparent) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 0.5rem;
+}

@@ -1,0 +1,41 @@
+# Local stack: Postgres + Vaani. `docker compose up --build`, then open http://localhost:3000
+# The first start downloads the Whisper model (about 870 MB) into the "models" volume.
+# DATABASE_URL here always points at the bundled Postgres; to use Neon, run `pnpm start`
+# with DATABASE_URL in .env instead (see README). API keys are read from .env.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: stt
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/stt
+      DATABASE_SSL: "false"
+      HOST: 0.0.0.0
+      STT_PROVIDER: ${STT_PROVIDER:-whisper-cpp}
+      WHISPER_CPP_BIN: /usr/local/bin/whisper-server
+    ports: ["3000:3000"]
+    volumes:
+      - models:/app/models
+      - hfcache:/app/.models
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  models:
+  hfcache:

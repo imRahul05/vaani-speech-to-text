@@ -1,0 +1,9 @@
+minimumReleaseAgeExclude:
+  - lucide-react@1.91.0
+
+# Install scripts these packages ship are not needed: onnxruntime-node's only
+# fetches optional GPU (CUDA) libraries on Linux, protobufjs's only prints a
+# version notice. Saying so here keeps "pnpm i" from stopping to ask.
+allowBuilds:
+  onnxruntime-node: false
+  protobufjs: false

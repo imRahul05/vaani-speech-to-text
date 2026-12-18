@@ -1,0 +1,8 @@
+node_modules
+web/dist
+.env
+.models
+models
+vendor
+*.log
+.git
