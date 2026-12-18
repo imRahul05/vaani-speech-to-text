@@ -67,11 +67,11 @@ export function loadConfig() {
       // engines (whisper-cpp, whisper-local, openai-compatible, mock).
       chunking: {
         partialIntervalMs: int('STT_PARTIAL_INTERVAL_MS', 500),
-        silenceMs: int('VAD_SILENCE_MS', 800),
+        silenceMs: int('VAD_SILENCE_MS', 1000),
         maxSegmentMs: int('VAD_MAX_SEGMENT_MS', 20000),
         minSpeechMs: int('VAD_MIN_SPEECH_MS', 250),
         prerollMs: int('VAD_PREROLL_MS', 300),
-        threshold: float('VAD_THRESHOLD', 0.01),
+        threshold: float('VAD_THRESHOLD', 0.008),
       },
 
       // Initial prompts steer Whisper's writing style. The Hindi one is written

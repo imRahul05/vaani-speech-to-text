@@ -5,20 +5,16 @@ import type { Segment } from '../lib/types';
 import type { LivePartial } from '../lib/useRecorder';
 
 /**
- * Words appear as they are recognised. Settled words (finals, and the part of
- * a partial that two guesses in a row agreed on) are solid; the words still
- * being guessed are lighter and may change. Each new word fades in.
+ * Settled words are solid; words still being guessed are lighter. Words are
+ * keyed by position, so a corrected word changes in place instead of
+ * re-animating the whole line, and only newly added words fade in.
  */
-function Words({ text, from = 0, tentativeFrom = Infinity }: { text: string; from?: number; tentativeFrom?: number }) {
+function Words({ text, tentativeFrom = Infinity, animate = true }: { text: string; tentativeFrom?: number; animate?: boolean }) {
   const words = text.split(/\s+/).filter(Boolean);
   return (
     <>
       {words.map((w, i) => (
-        <span
-          key={`${i}-${w}`}
-          className={`inline-block animate-word-in whitespace-pre transition-colors duration-500 ${i >= tentativeFrom ? 'text-muted' : ''}`}
-          style={{ animationDelay: `${Math.max(0, i - from) * 35}ms` }}
-        >
+        <span key={i} className={`${animate ? 'animate-word-in' : ''} transition-colors duration-300 ${i >= tentativeFrom ? 'text-muted' : ''}`}>
           {w}{' '}
         </span>
       ))}
@@ -50,30 +46,30 @@ export function LiveTranscript({
   const empty = finals.length === 0 && !live;
 
   return (
-    <div ref={scroller} className="relative max-h-[46vh] min-h-48 overflow-y-auto scroll-smooth px-1">
+    <div ref={scroller} className="relative max-h-[50vh] min-h-56 overflow-y-auto scroll-smooth px-1">
       <AnimatePresence mode="popLayout">
         {empty ? (
-          <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid min-h-48 place-items-center text-center">
+          <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid min-h-56 place-items-center text-center">
             {placeholder}
           </motion.div>
         ) : (
-          <motion.div key="text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 pb-2 text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+          <motion.div key="text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3 pb-2 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
             {/* Screen readers announce finished sentences, not every live guess. */}
             {finals.length > 0 && (
-            <div aria-live="polite" className="space-y-4">
+            <div aria-live="polite" className="space-y-3">
             {finals.map((s, i) => (
-              <motion.p key={i} layout="position" className="group flex gap-4">
-                <span className="mt-2 w-12 shrink-0 select-none text-right font-mono text-xs tabular-nums text-muted opacity-70">{clock(s.startMs)}</span>
+              <p key={i} className="flex gap-4">
+                <span className="mt-1.5 w-11 shrink-0 select-none text-right font-mono text-xs tabular-nums text-muted">{clock(s.startMs)}</span>
                 <span className="min-w-0 flex-1 break-words">
-                  <Words text={s.text} />
+                  <Words text={s.text} animate={false} />
                 </span>
-              </motion.p>
+              </p>
             ))}
             </div>
             )}
             {live && (
               <p className="flex gap-4">
-                <span className="mt-2 w-12 shrink-0 select-none text-right font-mono text-xs text-muted opacity-70">
+                <span className="mt-1.5 w-11 shrink-0 select-none text-right font-mono text-xs text-muted">
                   <span className="inline-flex gap-0.5">
                     {[0, 1, 2].map((i) => (
                       <span key={i} className="size-1 animate-pulse rounded-full bg-brand-500" style={{ animationDelay: `${i * 150}ms` }} />
@@ -82,7 +78,7 @@ export function LiveTranscript({
                 </span>
                 <span className="min-w-0 flex-1 break-words">
                   {partial?.text ? (
-                    <Words text={partial.text} tentativeFrom={partial.stableWords ?? 0} from={partial.stableWords ?? 0} />
+                    <Words text={partial.text} tentativeFrom={partial.stableWords ?? 0} />
                   ) : (
                     <span className="italic text-muted">
                       <Words text={preview} tentativeFrom={0} />

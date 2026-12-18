@@ -46,7 +46,7 @@ function Card({ t, q, index, engineName, onOpen }: { t: Transcription; q: string
       exit={{ opacity: 0, scale: 0.96 }}
       whileHover={{ y: -3 }}
       onClick={onOpen}
-      className="panel group flex flex-col rounded-2xl p-5 text-left transition-shadow hover:shadow-xl hover:shadow-brand-500/10"
+      className="panel group flex flex-col rounded-2xl p-5 text-left transition-colors hover:border-brand-500/40"
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="line-clamp-1 font-semibold tracking-tight">
@@ -211,7 +211,7 @@ export function LibraryPage({ engines }: { engines: Engine[] }) {
           </div>
         ) : items.length === 0 ? (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="panel mx-auto mt-10 max-w-md rounded-3xl p-10 text-center">
-            <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-aqua-500 text-white shadow-lg shadow-brand-500/30">
+            <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-600 text-white">
               {debounced || language ? <Search className="size-6" /> : <AudioLines className="size-6" />}
             </div>
             <h2 className="mt-5 text-lg font-semibold">{debounced || language ? 'Nothing matches' : 'No transcripts yet'}</h2>

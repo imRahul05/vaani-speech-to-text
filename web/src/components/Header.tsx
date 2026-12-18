@@ -18,7 +18,7 @@ export function Logo() {
       }}
       className="group flex items-center gap-2.5"
     >
-      <span className="relative grid size-8 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-500 to-aqua-500 shadow-lg shadow-brand-500/30">
+      <span className="relative grid size-8 place-items-center overflow-hidden rounded-lg bg-brand-600">
         <span className="flex items-center gap-[2px]">
           {[6, 12, 18, 10, 5].map((h, i) => (
             <span
@@ -38,7 +38,7 @@ export function Header() {
   const path = usePath();
   const { theme, toggle } = useTheme();
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-[var(--bg)]/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-line bg-[var(--bg)]/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo />
         <nav className="panel flex items-center gap-1 rounded-full p-1">
@@ -53,13 +53,13 @@ export function Header() {
                   navigate(to);
                 }}
                 className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                  active ? 'text-white' : 'text-muted hover:text-[var(--fg)]'
+                  active ? 'text-[var(--bg)]' : 'text-muted hover:text-[var(--fg)]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 shadow-md shadow-brand-500/30"
+                    className="absolute inset-0 rounded-full bg-[var(--fg)]"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}

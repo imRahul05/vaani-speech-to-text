@@ -14,6 +14,18 @@ export function commonWordPrefix(a, b) {
 }
 
 /**
+ * The final pass (beam search) is usually better than the live guesses, but on
+ * code-mixed speech it sometimes drops a whole clause (often the Hindi part).
+ * If the final has clearly fewer words than the last live guess, keep the guess.
+ */
+export function pickFinalText(finalText, lastPartial) {
+  if (!lastPartial) return finalText;
+  const f = finalText ? finalText.split(/\s+/).length : 0;
+  const p = lastPartial.split(/\s+/).length;
+  return p >= 3 && f < p * 0.6 ? lastPartial : finalText;
+}
+
+/**
  * Turns a batch speech engine (one that transcribes a finished clip, such as
  * Whisper) into a live session:
  *
@@ -62,6 +74,7 @@ export class ChunkedSession {
     this.queue = Promise.resolve();
     this.busy = false;
     this.closed = false;
+    this.livePartial = null; // { segId, text, stableWords } currently on screen
   }
 
   /** @param {Buffer} chunk PCM16 LE mono 16 kHz */
@@ -97,6 +110,7 @@ export class ChunkedSession {
       startSample,
       lastPartialSample: 0,
       lastWords: [],
+      lastText: '',
       hadPartial: false,
     };
     for (const f of frames) this.#append(f);
@@ -127,8 +141,9 @@ export class ChunkedSession {
     }
 
     if (seg.silenceRun >= this.silenceFrames) {
-      // Keep ~150 ms of the pause; the rest is dead air for the engine.
-      this.#finalize(seg.frames.length - Math.max(0, seg.silenceRun - 5));
+      // Keep ~400 ms of the pause: soft Hindi word endings (है, था, गया) sit
+      // below the speech threshold and would otherwise be clipped.
+      this.#finalize(seg.frames.length - Math.max(0, seg.silenceRun - 13));
     } else if (seg.samples >= this.maxSegmentSamples) {
       this.#cutLongSegment();
     } else if (
@@ -195,7 +210,9 @@ export class ChunkedSession {
         const words = clean.split(/\s+/);
         const stableWords = commonWordPrefix(seg.lastWords, words);
         seg.lastWords = words;
+        seg.lastText = clean;
         seg.hadPartial = true;
+        this.livePartial = { segId: seg.id, text: clean, stableWords };
         this.onPartial({ text: clean, stableWords });
       })
       .catch((err) => this.onError(err))
@@ -218,18 +235,39 @@ export class ChunkedSession {
         // Built here, not earlier, so it includes the final just before this one.
         const prompt = this.#prompt();
         const result = await this.engine.transcribe(audio, { language: this.language, partial: false, prompt, stylePrompt: this.stylePrompt });
-        const text = result.text.trim();
+        const text = pickFinalText(result.text.trim(), seg.lastText);
         if (!text) {
           // Nothing usable: clear the live words so they do not linger on screen.
-          if (seg.hadPartial) this.onPartial({ text: '', stableWords: 0 });
+          if (seg.hadPartial) this.#clearPartial(seg);
           return;
         }
         this.history = `${this.history} ${text}`.trim();
         this.onFinal({ text, startMs, endMs, language: result.language ?? this.language });
+        this.#restoreNewerPartial(seg);
       })
       .catch((err) => {
-        if (seg.hadPartial) this.onPartial({ text: '', stableWords: 0 });
+        if (seg.hadPartial) this.#clearPartial(seg);
         this.onError(err);
       });
+  }
+
+  /** Clear the live line only if it still shows this segment's words. */
+  #clearPartial(seg) {
+    if (this.livePartial && this.livePartial.segId !== seg.id) return;
+    this.livePartial = null;
+    this.onPartial({ text: '', stableWords: 0 });
+  }
+
+  /**
+   * A final clears the live line on the client. If the speaker already moved
+   * on to the next sentence, send its live words again so they do not vanish.
+   */
+  #restoreNewerPartial(seg) {
+    const live = this.livePartial;
+    if (live && live.segId !== seg.id && this.segment?.id === live.segId) {
+      this.onPartial({ text: live.text, stableWords: live.stableWords });
+    } else if (live?.segId === seg.id) {
+      this.livePartial = null;
+    }
   }
 }

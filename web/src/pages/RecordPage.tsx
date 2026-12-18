@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Copy, LoaderCircle, Plus, Sparkles, TriangleAlert, Zap } from 'lucide-react';
+import { ArrowRight, Copy, LoaderCircle, Plus, TriangleAlert, Zap } from 'lucide-react';
 import { EnginePicker, LanguagePicker } from '../components/Pickers';
 import { LiveTranscript } from '../components/LiveTranscript';
 import { MicOrb } from '../components/MicOrb';
@@ -101,16 +101,11 @@ export function RecordPage({ cfg }: { cfg: Config }) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10, height: 0, marginBottom: 0 }}
-            className="mb-6 text-center"
+            className="mb-8 text-center"
           >
-            <span className="panel inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-muted">
-              <Sparkles className="size-3.5 text-brand-500" /> Hindi, English and Hinglish, live
-            </span>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-              Speak. <span className="text-gradient">Watch it write.</span>
-            </h1>
-            <p className="mx-auto mt-3 max-w-md text-balance text-muted">
-              Words show up while you talk, even when you switch between Hindi and English mid-sentence. Every recording is saved to your library.
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Speak in Hindi, English, or both</h1>
+            <p className="mx-auto mt-2 max-w-md text-balance text-sm text-muted">
+              Words appear as you talk, even when you switch languages mid-sentence. Every recording is saved to your library.
             </p>
           </motion.div>
         )}
@@ -153,7 +148,7 @@ export function RecordPage({ cfg }: { cfg: Config }) {
         </div>
       </div>
 
-      <motion.section layout className="panel mt-6 w-full rounded-3xl p-5 shadow-xl shadow-black/[0.03] sm:p-7">
+      <motion.section layout className="panel mt-6 w-full rounded-2xl p-5 shadow-sm sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm font-medium">
             <span className={`size-2 rounded-full ${recording ? 'animate-pulse bg-rose-500' : saved ? 'bg-emerald-500' : 'bg-zinc-400'}`} />
@@ -195,10 +190,10 @@ export function RecordPage({ cfg }: { cfg: Config }) {
               </div>
             ) : (
               <div className="max-w-md">
-                <p className="text-muted">Your words will appear here. Try saying something like:</p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <p className="text-sm text-muted">Your words will appear here. Try saying:</p>
+                <div className="mt-3 flex flex-col items-center gap-1.5">
                   {EXAMPLES.map((e) => (
-                    <span key={e} className="rounded-full border border-line px-3 py-1.5 text-sm">
+                    <span key={e} className="text-sm">
                       “{e}”
                     </span>
                   ))}

@@ -302,7 +302,9 @@ export function createWhisperCppProvider(sttConfig, deps = {}) {
       const segments = Array.isArray(json.segments) && json.segments.length ? json.segments : null;
       const raw = segments
         ? segments
-            .filter((s) => !(Number(s.no_speech_prob) > 0.6 && Number(s.avg_logprob) < -1))
+            // Hindi naturally scores a lower log-probability than English, so only
+            // drop a segment when Whisper is near-certain it is not speech.
+            .filter((s) => !(Number(s.no_speech_prob) > 0.85 && Number(s.avg_logprob) < -1.2))
             .map((s) => s.text)
             .join(' ')
         : json.text;

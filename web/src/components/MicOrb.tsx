@@ -46,7 +46,7 @@ export function MicOrb({ status, analyserRef, onClick }: { status: RecorderStatu
     <div ref={ref} className="relative grid size-56 place-items-center sm:size-64" style={{ ['--level' as string]: 0 }}>
       {/* level-reactive glow */}
       <div
-        className={`absolute inset-6 rounded-full blur-2xl transition-colors duration-500 ${recording ? 'bg-rose-500/50' : 'bg-brand-500/40'}`}
+        className={`absolute inset-8 rounded-full blur-2xl transition-colors duration-500 ${recording ? 'bg-rose-500/30' : 'bg-brand-500/15'}`}
         style={{ transform: 'scale(calc(0.85 + var(--level) * 0.6))', transition: 'transform 80ms linear, background-color 500ms' }}
       />
       {/* expanding rings */}
@@ -82,14 +82,14 @@ export function MicOrb({ status, analyserRef, onClick }: { status: RecorderStatu
         title={`${label} (Space)`}
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.94 }}
-        className={`relative grid size-32 place-items-center rounded-full text-white shadow-2xl outline-none transition-[background,box-shadow] duration-500 sm:size-36 ${
+        className={`relative grid size-32 place-items-center rounded-full text-white shadow-lg outline-none transition-[background,box-shadow] duration-500 sm:size-36 ${
           recording
-            ? 'bg-gradient-to-br from-rose-500 to-pink-600 shadow-rose-500/40'
-            : 'bg-gradient-to-br from-brand-500 to-brand-700 shadow-brand-600/40'
+            ? 'bg-rose-500 shadow-rose-500/30'
+            : 'bg-brand-600 shadow-brand-600/20'
         }`}
         style={{ transform: recording ? 'scale(calc(1 + var(--level) * 0.12))' : undefined }}
       >
-        <span className="absolute inset-0 rounded-full bg-gradient-to-t from-black/10 to-white/25" />
+        
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={busy ? 'busy' : recording ? 'stop' : 'mic'}

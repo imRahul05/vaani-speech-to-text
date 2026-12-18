@@ -15,14 +15,14 @@
   --color-brand-700: oklch(0.48 0.2 290);
   --color-aqua-400: oklch(0.8 0.13 210);
   --color-aqua-500: oklch(0.72 0.14 215);
-  --animate-word-in: word-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-word-in: word-in 0.2s ease-out both;
   --animate-caret: caret 1s steps(1) infinite;
   --animate-aurora: aurora 18s ease-in-out infinite alternate;
   --animate-shimmer: shimmer 1.6s linear infinite;
 
   @keyframes word-in {
-    from { opacity: 0; filter: blur(6px); transform: translateY(0.35em); }
-    to { opacity: 1; filter: blur(0); transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes caret {
     50% { opacity: 0; }
@@ -41,8 +41,8 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg: oklch(0.985 0.004 290);
-    --panel: oklch(1 0 0 / 0.72);
+    --bg: oklch(0.98 0.002 285);
+    --panel: oklch(1 0 0);
     --panel-solid: oklch(1 0 0);
     --line: oklch(0.2 0.02 290 / 0.09);
     --fg: oklch(0.2 0.02 285);
@@ -50,8 +50,8 @@
   }
   .dark {
     color-scheme: dark;
-    --bg: oklch(0.14 0.015 285);
-    --panel: oklch(0.2 0.018 285 / 0.62);
+    --bg: oklch(0.145 0.008 285);
+    --panel: oklch(0.19 0.01 285);
     --panel-solid: oklch(0.19 0.018 285);
     --line: oklch(1 0 0 / 0.08);
     --fg: oklch(0.96 0.005 285);
@@ -86,7 +86,6 @@
 @utility panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  backdrop-filter: blur(18px) saturate(1.4);
 }
 @utility text-muted {
   color: var(--muted);

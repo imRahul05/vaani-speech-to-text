@@ -6,10 +6,10 @@ type Variant = 'primary' | 'ghost' | 'danger' | 'soft';
 
 export function Button({ variant = 'soft', className = '', children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   const styles: Record<Variant, string> = {
-    primary: 'bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-md shadow-brand-500/25 hover:brightness-110',
+    primary: 'bg-brand-600 text-white hover:bg-brand-700',
     soft: 'panel hover:ring-1 hover:ring-brand-400/40',
     ghost: 'text-muted hover:bg-[var(--line)] hover:text-[var(--fg)]',
-    danger: 'bg-rose-500 text-white shadow-md shadow-rose-500/25 hover:bg-rose-600',
+    danger: 'bg-rose-500 text-white hover:bg-rose-600',
   };
   return (
     <button
