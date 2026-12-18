@@ -15,6 +15,11 @@ A real-time Speech-to-Text web application supporting **Hindi**, **English**, an
 - **Frontend:** React 19, Vite, TypeScript, Tailwind CSS v4, Motion
 - **STT Engine:** `whisper.cpp` (`ggml-large-v3-turbo-q8_0.bin`), `@huggingface/transformers`, Gemini Live, Deepgram
 
+## Architecture
+
+- **Local:** Browser ↔ Node.js (`localhost:3000`) ↔ `whisper-server` (`localhost:8178`, Whisper `large-v3-turbo`) + Neon PostgreSQL.
+- **Deployed (Hybrid Free Tier):** Browser ↔ Render Web Service (`https://vaani-speech-to-text-lt00.onrender.com`) ↔ Neon PostgreSQL, with audio chunks forwarded over HTTPS via Cloudflare Tunnel (`WHISPER_CPP_URL`) to `whisper-server` running locally.
+
 ## Quick Start
 
 ```bash
