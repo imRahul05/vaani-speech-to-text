@@ -19,7 +19,7 @@ export function LanguagePicker({ languages, value, onChange, disabled }: { langu
           className={`relative min-h-10 rounded-full px-4 text-sm font-medium transition-colors ${value === l.code ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'}`}
         >
           {value === l.code && (
-            <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-solid shadow-sm ring-1 ring-[var(--line)]" transition={{ type: 'spring', stiffness: 500, damping: 36 }} />
+            <span className="absolute inset-0 rounded-full bg-solid shadow-sm ring-1 ring-[var(--line)]" />
           )}
           <span className="relative">{SHORT[l.code] ?? l.label}</span>
         </button>

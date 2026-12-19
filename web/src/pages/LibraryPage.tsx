@@ -192,7 +192,7 @@ export function LibraryPage({ engines }: { engines: Engine[] }) {
               onClick={() => setLanguage(f.code)}
               className={`relative min-h-10 rounded-full px-4 text-sm font-medium transition-colors ${language === f.code ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'}`}
             >
-              {language === f.code && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-solid shadow-sm ring-1 ring-[var(--line)]" />}
+              {language === f.code && <span className="absolute inset-0 rounded-full bg-solid shadow-sm ring-1 ring-[var(--line)]" />}
               <span className="relative">{f.label}</span>
             </button>
           ))}

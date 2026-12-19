@@ -68,7 +68,7 @@ function Tab({ active, onClick, children }: { active: boolean; onClick: () => vo
       className={`label-mono relative min-h-12 px-1 transition-colors ${active ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'}`}
     >
       {children}
-      {active && <motion.span layoutId="record-tab" className="absolute inset-x-0 -bottom-px h-0.5 bg-[var(--fg)]" />}
+      {active && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-[var(--fg)]" />}
     </button>
   );
 }

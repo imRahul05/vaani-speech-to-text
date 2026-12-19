@@ -59,13 +59,7 @@ export function Header({ engine }: { engine?: Engine }) {
                 }}
                 className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${active ? 'text-[var(--bg)]' : 'text-muted hover:text-[var(--fg)]'}`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-[var(--fg)]"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  />
-                )}
+                {active && <span className="absolute inset-0 rounded-full bg-[var(--fg)]" />}
                 <span className="relative">{label}</span>
               </a>
             );
