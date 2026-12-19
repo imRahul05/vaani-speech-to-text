@@ -7,7 +7,7 @@ const SHORT: Record<string, string> = { hi: 'Hinglish', en: 'English', auto: 'Au
 
 export function LanguagePicker({ languages, value, onChange, disabled }: { languages: Language[]; value: string; onChange: (c: string) => void; disabled?: boolean }) {
   return (
-    <div role="radiogroup" aria-label="Language" className={`panel flex rounded-full p-1 ${disabled ? 'opacity-60' : ''}`}>
+    <div role="radiogroup" aria-label="Language" className={`bg-panel-2 flex rounded-full p-1 ${disabled ? 'opacity-60' : ''}`}>
       {languages.map((l) => (
         <button
           key={l.code}
@@ -16,7 +16,7 @@ export function LanguagePicker({ languages, value, onChange, disabled }: { langu
           title={l.label}
           disabled={disabled}
           onClick={() => onChange(l.code)}
-          className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${value === l.code ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'}`}
+          className={`relative min-h-10 rounded-full px-4 text-sm font-medium transition-colors ${value === l.code ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'}`}
         >
           {value === l.code && (
             <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-full bg-solid shadow-sm ring-1 ring-[var(--line)]" transition={{ type: 'spring', stiffness: 500, damping: 36 }} />
@@ -66,8 +66,9 @@ export function EnginePicker({ engines, value, onChange, disabled }: { engines: 
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="panel flex items-center gap-2 rounded-full py-1.5 pl-3 pr-2.5 text-sm font-medium transition hover:ring-1 hover:ring-brand-400/40 disabled:opacity-60"
+        className="flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-solid pl-4 pr-3 text-sm font-medium transition hover:border-[var(--fg)] disabled:opacity-60"
       >
+        <span className="label-mono text-muted">Model</span>
         <StatusDot state={value?.state ?? 'idle'} />
         <span>{value?.name ?? 'Engine'}</span>
         <ChevronDown className={`size-4 text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -95,9 +96,9 @@ export function EnginePicker({ engines, value, onChange, disabled }: { engines: 
                       onChange(e.id);
                       setOpen(false);
                     }}
-                    className={`flex w-full gap-3 rounded-xl p-3 text-left transition ${selected ? 'bg-brand-500/10' : 'hover:bg-[var(--line)]'} disabled:cursor-not-allowed`}
+                    className={`flex w-full gap-3 rounded-xl p-3 text-left transition ${selected ? 'bg-panel-2' : 'hover:bg-[var(--line)]'} disabled:cursor-not-allowed`}
                   >
-                    <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg ${selected ? 'bg-brand-500 text-white' : 'bg-[var(--line)] text-muted'}`}>
+                    <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg ${selected ? 'bg-[var(--fg)] text-[var(--bg)]' : 'bg-[var(--line)] text-muted'}`}>
                       <Icon className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -115,7 +116,7 @@ export function EnginePicker({ engines, value, onChange, disabled }: { engines: 
                         <span className="mt-1 block rounded-lg bg-[var(--line)] px-2 py-1.5 font-mono text-[11px] leading-relaxed text-muted">{e.detail}</span>
                       )}
                     </span>
-                    {selected && <Check className="mt-1 size-4 shrink-0 text-brand-500" />}
+                    {selected && <Check className="mt-1 size-4 shrink-0 text-accent" />}
                   </button>
                 </li>
               );

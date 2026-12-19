@@ -7,12 +7,18 @@ A real-time Speech-to-Text web application supporting **Hindi**, **English**, an
 - **Real-Time Transcription:** Streams microphone audio over WebSockets and transcribes live every 0.5s with settled vs. tentative word feedback.
 - **Multilingual & Hinglish Support:** Uses OpenAI Whisper `large-v3-turbo` via `whisper.cpp` (Apple Silicon Metal GPU) by default; pluggable support for Gemini Live, Deepgram Nova-3, and local Node Whisper.
 - **Transcription History (CRUD):** Search, create, edit, and delete transcripts in the Library dashboard backed by PostgreSQL.
+- **Try it without a mic:** "Try a sample" streams bundled Hindi, English and Hinglish clips (`test/fixtures`, served at `/api/samples/`) through the same live pipeline, and **Upload file** does the same for any audio file the browser can decode.
+- **Live events tab:** Shows the WebSocket messages (`start`, `ready`, `partial`, `final`, `saved`) as they arrive, next to the transcript.
 - **Extras:** Export `.txt` / `.srt`, browser Text-to-Speech read-aloud, dark/light themes.
+
+## Design
+
+The interface takes its cues from leading speech-to-text sites: the live transcript card sits on a textured colour stage with a player bar (ElevenLabs), headings are set in a serif with small monospace labels on a warm off-white page (AssemblyAI), and a live event log sits beside the transcript (Deepgram's playground). Fonts (Instrument Serif, Inter, JetBrains Mono, Noto Sans Devanagari) are bundled through Fontsource, so nothing is loaded from the internet at runtime.
 
 ## Tech Stack
 
 - **Backend:** Node.js 22+, Express 5, `ws` (WebSockets), `pg` (PostgreSQL), Zod
-- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS v4, Motion
+- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS v4, Motion, Fontsource fonts
 - **STT Engine:** `whisper.cpp` (`ggml-large-v3-turbo-q8_0.bin`), `@huggingface/transformers`, Gemini Live, Deepgram
 
 ## Architecture

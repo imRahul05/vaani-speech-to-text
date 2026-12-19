@@ -54,6 +54,15 @@ test('unknown API paths are JSON 404s, other paths serve the web app', { skip },
   assert.match(await page.text(), /<div id="root">/);
 });
 
+test('sample clips for the "Try a sample" buttons are served', { skip }, async () => {
+  const res = await fetch(`${base}/samples/mixed.wav`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /audio\/(wav|x-wav|wave)/);
+  assert.equal(Buffer.from(await res.arrayBuffer()).subarray(0, 4).toString(), 'RIFF');
+  assert.ok((await fetch(`${base}/samples/..%2f..%2fpackage.json`)).status >= 400, "no path tricks out of the samples folder");
+  assert.equal((await fetch(`${base}/samples/nope.wav`)).status, 404);
+});
+
 test('full CRUD lifecycle', { skip }, async () => {
   const created = await call('POST', '/transcriptions', { text: 'आज की meeting बहुत productive थी, thanks everyone.', language: 'hi' });
   assert.equal(created.status, 201);

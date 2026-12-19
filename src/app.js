@@ -5,6 +5,8 @@ import { transcriptionsRouter, HttpError } from './routes/transcriptions.js';
 import { LANGUAGES } from './stt/index.js';
 
 const WEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/dist');
+// Short Hindi, English and mixed clips, used by the "Try a sample" buttons.
+const SAMPLES_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../test/fixtures');
 
 function noCacheHtml(res, file) {
   if (file.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
@@ -46,6 +48,7 @@ export function createApp({ pool, repo, engines, config }) {
     res.status(202).json(engines.describe(req.params.id));
   });
 
+  app.use('/api/samples', express.static(SAMPLES_DIR, { index: false, maxAge: '1h', extensions: false }));
   app.use('/api/transcriptions', transcriptionsRouter(repo));
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'Not found')));
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { clock } from '../lib/format';
 import type { Segment } from '../lib/types';
@@ -14,9 +14,10 @@ function Words({ text, tentativeFrom = Infinity, animate = true }: { text: strin
   return (
     <>
       {words.map((w, i) => (
-        <span key={i} className={`${animate ? 'animate-word-in' : ''} transition-colors duration-300 ${i >= tentativeFrom ? 'text-muted' : ''}`}>
-          {w}{' '}
-        </span>
+        // The space stays outside the word's box, or inline-block would swallow it.
+        <Fragment key={i}>
+          <span className={`${animate ? 'inline-block animate-word-in' : ''} transition-colors duration-300 ${i >= tentativeFrom ? 'text-tent' : ''}`}>{w}</span>{' '}
+        </Fragment>
       ))}
     </>
   );
@@ -28,12 +29,14 @@ export function LiveTranscript({
   preview,
   recording,
   placeholder,
+  className = 'max-h-[50vh] min-h-56',
 }: {
   finals: Segment[];
   partial: LivePartial | null;
   preview: string;
   recording: boolean;
   placeholder: React.ReactNode;
+  className?: string;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const live = partial?.text || preview;
@@ -46,20 +49,20 @@ export function LiveTranscript({
   const empty = finals.length === 0 && !live;
 
   return (
-    <div ref={scroller} className="relative max-h-[50vh] min-h-56 overflow-y-auto scroll-smooth px-1">
+    <div ref={scroller} className={`relative overflow-y-auto scroll-smooth ${className}`}>
       <AnimatePresence mode="popLayout">
         {empty ? (
-          <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid min-h-56 place-items-center text-center">
+          <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid h-full min-h-56 place-items-center text-center">
             {placeholder}
           </motion.div>
         ) : (
-          <motion.div key="text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3 pb-2 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+          <motion.div key="text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 pb-2 text-lg leading-relaxed sm:text-[19px] sm:leading-relaxed">
             {/* Screen readers announce finished sentences, not every live guess. */}
             {finals.length > 0 && (
-            <div aria-live="polite" className="space-y-3">
+            <div aria-live="polite" className="space-y-4">
             {finals.map((s, i) => (
-              <p key={i} className="flex gap-4">
-                <span className="mt-1.5 w-11 shrink-0 select-none text-right font-mono text-xs tabular-nums text-muted">{clock(s.startMs)}</span>
+              <p key={i} className="flex gap-5">
+                <span className="mt-1.5 w-11 shrink-0 select-none font-mono text-xs tabular-nums text-muted">{clock(s.startMs)}</span>
                 <span className="min-w-0 flex-1 break-words">
                   <Words text={s.text} animate={false} />
                 </span>
@@ -68,11 +71,11 @@ export function LiveTranscript({
             </div>
             )}
             {live && (
-              <p className="flex gap-4">
-                <span className="mt-1.5 w-11 shrink-0 select-none text-right font-mono text-xs text-muted">
+              <p className="flex gap-5">
+                <span className="mt-1.5 w-11 shrink-0 select-none font-mono text-xs text-muted">
                   <span className="inline-flex gap-0.5">
                     {[0, 1, 2].map((i) => (
-                      <span key={i} className="size-1 animate-pulse rounded-full bg-brand-500" style={{ animationDelay: `${i * 150}ms` }} />
+                      <span key={i} className="size-1 animate-pulse rounded-full bg-[var(--accent)]" style={{ animationDelay: `${i * 150}ms` }} />
                     ))}
                   </span>
                 </span>
@@ -84,7 +87,7 @@ export function LiveTranscript({
                       <Words text={preview} tentativeFrom={0} />
                     </span>
                   )}
-                  {recording && <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-1 animate-caret rounded bg-brand-500" />}
+                  {recording && <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-1 animate-caret rounded bg-[var(--accent)]" />}
                 </span>
               </p>
             )}

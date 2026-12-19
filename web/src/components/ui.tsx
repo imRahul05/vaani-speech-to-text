@@ -6,14 +6,14 @@ type Variant = 'primary' | 'ghost' | 'danger' | 'soft';
 
 export function Button({ variant = 'soft', className = '', children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   const styles: Record<Variant, string> = {
-    primary: 'bg-brand-600 text-white hover:bg-brand-700',
-    soft: 'panel hover:ring-1 hover:ring-brand-400/40',
+    primary: 'bg-[var(--fg)] text-[var(--bg)] hover:opacity-90',
+    soft: 'border border-line bg-solid hover:border-[var(--fg)]',
     ghost: 'text-muted hover:bg-[var(--line)] hover:text-[var(--fg)]',
     danger: 'bg-rose-500 text-white hover:bg-rose-600',
   };
   return (
     <button
-      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 min-h-10 rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${styles[variant]} ${className}`}
       {...props}
     >
       {children}
@@ -106,7 +106,7 @@ export function Confirm({
             transition={{ type: 'spring', stiffness: 460, damping: 34 }}
             className="relative w-full max-w-sm rounded-3xl border border-line bg-solid p-6 shadow-2xl"
           >
-            <h2 className="text-lg font-semibold">{title}</h2>
+            <h2 className="font-serif text-3xl leading-tight">{title}</h2>
             <div className="mt-2 text-sm leading-relaxed text-muted">{body}</div>
             <div className="mt-6 flex justify-end gap-2">
               <Button variant="ghost" onClick={onCancel}>

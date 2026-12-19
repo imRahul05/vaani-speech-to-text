@@ -23,6 +23,28 @@ interface Props {
   onDeleted: (id: string) => void;
 }
 
+/** Where each sentence falls in the recording, at a glance. */
+function TimelineBar({ segments }: { segments: { startMs: number; endMs: number }[] }) {
+  const end = Math.max(1, ...segments.map((s) => s.endMs));
+  return (
+    <div className="mt-5" aria-hidden>
+      <div className="relative h-2.5 rounded-full bg-panel-2">
+        {segments.map((s, i) => (
+          <span
+            key={i}
+            className="absolute inset-y-0 rounded-full bg-[var(--accent)] opacity-85"
+            style={{ left: `${(s.startMs / end) * 100}%`, width: `${Math.max(1.5, ((s.endMs - s.startMs) / end) * 100)}%` }}
+          />
+        ))}
+      </div>
+      <div className="label-mono mt-1.5 flex justify-between text-muted">
+        <span>0:00</span>
+        <span>{clock(end)}</span>
+      </div>
+    </div>
+  );
+}
+
 /** View, edit and delete one transcript, or write a new note. */
 export function TranscriptSheet({ id, creating, engineName, onClose, onChanged, onDeleted }: Props) {
   const open = Boolean(id) || creating;
@@ -154,9 +176,9 @@ export function TranscriptSheet({ id, creating, engineName, onClose, onChanged, 
                   placeholder={creating ? 'Untitled note' : 'Title'}
                   maxLength={200}
                   aria-label="Title"
-                  className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none placeholder:text-[var(--muted)]"
+                  className="w-full bg-transparent font-serif text-4xl leading-tight outline-none placeholder:text-[var(--muted)]"
                 />
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                <div className="label-mono mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
                   {item && <span>{fullDate(item.createdAt)}</span>}
                   {item?.durationMs ? <span>{duration(item.durationMs)}</span> : null}
                   <span>{wordCount(text)} words</span>
@@ -165,7 +187,7 @@ export function TranscriptSheet({ id, creating, engineName, onClose, onChanged, 
                     value={language}
                     onChange={(e) => setLanguage(e.target.value)}
                     aria-label="Language"
-                    className="rounded-full border border-line bg-transparent px-2 py-0.5 text-xs outline-none"
+                    className="rounded-md border border-line bg-transparent px-2 py-0.5 font-sans text-xs normal-case tracking-normal outline-none"
                   >
                     {LANGS.map((l) => (
                       <option key={l.code} value={l.code}>
@@ -174,6 +196,8 @@ export function TranscriptSheet({ id, creating, engineName, onClose, onChanged, 
                     ))}
                   </select>
                 </div>
+
+                {segments.length > 0 && <TimelineBar segments={segments} />}
 
                 <textarea
                   ref={textarea}

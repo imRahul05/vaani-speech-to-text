@@ -1,11 +1,13 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
-const BARS = 72;
+const BARS = 64;
+/** A calm, fixed pattern for when nothing is playing, like a paused player. */
+const IDLE = Array.from({ length: BARS }, (_, i) => 0.1 + 0.14 * Math.abs(Math.sin(i * 1.7)) * Math.abs(Math.cos(i * 0.45)));
 
-/** A scrolling bar waveform of the last few seconds, like a voice memo app. */
-export function Waveform({ analyserRef, active }: { analyserRef: RefObject<AnalyserNode | null>; active: boolean }) {
+/** Bar waveform of the last few seconds, in the player bar under the transcript. */
+export function Waveform({ analyserRef, active, className = '' }: { analyserRef: RefObject<AnalyserNode | null>; active: boolean; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const history = useRef<number[]>(Array(BARS).fill(0));
+  const history = useRef<number[]>([...IDLE]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -14,10 +16,18 @@ export function Waveform({ analyserRef, active }: { analyserRef: RefObject<Analy
     const data = new Uint8Array(1024);
     let raf = 0;
     let lastPush = 0;
-    // Read the theme colours once per effect, not on every frame.
-    const styles = getComputedStyle(document.documentElement);
-    const from = styles.getPropertyValue('--color-brand-500') || '#8b5cf6';
-    const to = styles.getPropertyValue('--color-aqua-500') || '#06b6d4';
+    let colors = { on: '#16151a', off: '#cfcad4' };
+    const readColors = () => {
+      const styles = getComputedStyle(document.documentElement);
+      colors = { on: styles.getPropertyValue('--fg').trim() || colors.on, off: styles.getPropertyValue('--bars').trim() || colors.off };
+    };
+    readColors();
+    // Follow light/dark switches without reading styles on every frame.
+    const observer = new MutationObserver(() => {
+      readColors();
+      if (!active) draw(performance.now());
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     const draw = (t: number) => {
       const dpr = window.devicePixelRatio || 1;
@@ -31,6 +41,7 @@ export function Waveform({ analyserRef, active }: { analyserRef: RefObject<Analy
       ctx.clearRect(0, 0, w, h);
 
       const a = analyserRef.current;
+      let settled = true;
       if (active && a && t - lastPush > 55) {
         lastPush = t;
         a.getByteTimeDomainData(data);
@@ -39,35 +50,35 @@ export function Waveform({ analyserRef, active }: { analyserRef: RefObject<Analy
           const v = (data[i] - 128) / 128;
           sum += v * v;
         }
-        history.current.push(Math.min(1, Math.sqrt(sum / data.length) * 5));
+        history.current.push(Math.max(0.06, Math.min(1, Math.sqrt(sum / data.length) * 5)));
         history.current.shift();
-      } else if (!active && t - lastPush > 30) {
-        lastPush = t;
-        history.current = history.current.map((v) => v * 0.9);
+      } else if (!active) {
+        // Ease back to the idle pattern.
+        history.current = history.current.map((v, i) => {
+          const next = v + (IDLE[i] - v) * 0.15;
+          if (Math.abs(next - IDLE[i]) > 0.003) settled = false;
+          return next;
+        });
       }
 
-      const gap = 3;
+      const gap = 2;
       const barW = Math.max(2, (w - gap * (BARS - 1)) / BARS);
-      const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, from);
-      grad.addColorStop(1, to);
-      ctx.fillStyle = grad;
+      ctx.fillStyle = active ? colors.on : colors.off;
       history.current.forEach((v, i) => {
-        const bh = Math.max(3, v * h * 0.95);
-        const x = i * (barW + gap);
-        ctx.globalAlpha = 0.25 + 0.75 * (i / BARS);
+        const bh = Math.max(3, v * h);
         ctx.beginPath();
-        ctx.roundRect(x, (h - bh) / 2, barW, bh, barW / 2);
+        ctx.roundRect(i * (barW + gap), (h - bh) / 2, barW, bh, Math.min(2, barW / 2));
         ctx.fill();
       });
-      ctx.globalAlpha = 1;
-      // When idle, stop once the bars have faded; nothing changes after that.
-      if (!active && history.current.every((v) => v < 0.005)) return;
+      if (!active && settled) return;
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
   }, [active, analyserRef]);
 
-  return <canvas ref={canvas} className="h-14 w-full max-w-md" aria-hidden />;
+  return <canvas ref={canvas} className={`h-8 w-full ${className}`} aria-hidden />;
 }
