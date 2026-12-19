@@ -176,7 +176,7 @@ export function RecordPage({ cfg }: { cfg: Config }) {
         </p>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex min-h-[42px] flex-wrap items-center justify-between gap-3">
         {config && <LanguagePicker languages={config.languages} value={language} onChange={setLanguage} disabled={busy} />}
         {engines.length > 0 && <EnginePicker engines={engines} value={engine} onChange={selectEngine} disabled={busy} />}
       </div>

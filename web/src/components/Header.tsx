@@ -43,9 +43,11 @@ export function Header({ engine }: { engine?: Engine }) {
   const { theme, toggle } = useTheme();
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-[var(--bg)]/60 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Logo />
-        <nav className="panel flex items-center gap-1 rounded-full p-1" aria-label="Main">
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6">
+        <div className="justify-self-start">
+          <Logo />
+        </div>
+        <nav className="panel flex items-center gap-1 justify-self-center rounded-full p-1" aria-label="Main">
           {NAV.map(({ to, label }) => {
             const active = to === '/' ? path === '/' : path.startsWith(to);
             return (
@@ -65,7 +67,7 @@ export function Header({ engine }: { engine?: Engine }) {
             );
           })}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 justify-self-end">
           {engine && (
             <span className="label-mono hidden items-center gap-2 text-muted md:inline-flex" title={engine.detail}>
               <StatusDot state={engine.state} /> {engine.name} {STATE_TEXT[engine.state] ?? engine.state}
