@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { TriangleAlert } from 'lucide-react';
 import { Header } from './components/Header';
+import { MeshBackground } from './components/MeshBackground';
 import { Toasts } from './components/Toasts';
 import { LibraryPage } from './pages/LibraryPage';
 import { RecordPage } from './pages/RecordPage';
@@ -14,6 +15,7 @@ export function App() {
 
   return (
     <>
+      <MeshBackground />
       <Header engine={cfg.engine} />
       {cfg.failed && (
         <div className="mx-auto mt-6 flex max-w-xl items-start gap-3 rounded-2xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-sm">

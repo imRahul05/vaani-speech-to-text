@@ -13,7 +13,7 @@ A real-time Speech-to-Text web application supporting **Hindi**, **English**, an
 
 ## Design
 
-The interface takes its cues from leading speech-to-text sites: the live transcript card sits on a textured colour stage with a player bar (ElevenLabs), headings are set in a serif with small monospace labels on a warm off-white page (AssemblyAI), and a live event log sits beside the transcript (Deepgram's playground). Fonts (Instrument Serif, Inter, JetBrains Mono, Noto Sans Devanagari) are bundled through Fontsource, so nothing is loaded from the internet at runtime.
+The interface takes its cues from leading speech-to-text sites: the live transcript card sits on a textured colour stage with a player bar (ElevenLabs), headings are set in a serif with small monospace labels on a warm off-white page (AssemblyAI) under a soft blurred colour mesh in the same peach, violet and teal as the stage, and a live event log sits beside the transcript (Deepgram's playground). Fonts (Instrument Serif, Inter, JetBrains Mono, Noto Sans Devanagari) are bundled through Fontsource, so nothing is loaded from the internet at runtime.
 
 ## Tech Stack
 

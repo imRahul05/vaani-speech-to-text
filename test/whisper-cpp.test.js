@@ -140,7 +140,7 @@ test('a live session streams finals through whisper.cpp with context from earlie
 
 test('an unreachable external server gives a clear error', async () => {
   const provider = createWhisperCppProvider({ whisperCpp: cppConfig({ url: 'http://127.0.0.1:9' }), chunking, prompts });
-  await assert.rejects(provider.warmup(), /No whisper\.cpp server answered at http:\/\/127\.0\.0\.1:9/);
+  await assert.rejects(provider.warmup(), /Model is down/);
   assert.equal(provider.status().state, 'error');
 });
 

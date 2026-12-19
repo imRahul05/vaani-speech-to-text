@@ -3,7 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Look: warm paper ground, ink text, one violet accent. Serif display
+ * Look: warm paper ground under a soft colour mesh (MeshBackground.tsx), ink
+ * text, one violet accent. Serif display
  * headings and small monospace labels (as on AssemblyAI), a textured colour
  * "stage" behind the live transcript (as on ElevenLabs), and a live event log
  * next to it (as in Deepgram's playground). Fonts are bundled, so nothing is
@@ -43,7 +44,8 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg: #faf8f4;
+    --bg: #f7f4f2;
+    --mesh-opacity: 0.55;
     --panel: #ffffff;
     --panel-solid: #ffffff;
     --panel-2: #f3f0ea;
@@ -61,7 +63,8 @@
   }
   .dark {
     color-scheme: dark;
-    --bg: #0f0e12;
+    --bg: #110f15;
+    --mesh-opacity: 0.32;
     --panel: #17161b;
     --panel-solid: #17161b;
     --panel-2: #1f1e24;
