@@ -200,10 +200,10 @@ export function createServerManager(cfg, { spawn = nodeSpawn, fetchImpl = fetch,
   async function startExternal() {
     set('starting', `Connecting to ${baseUrl}`);
     if (!(await waitHealthy(Date.now() + 5000, () => false))) {
-      set('error', `No whisper.cpp server answered at ${baseUrl} (WHISPER_CPP_URL).`);
+      set('error', 'Model is down');
       throw new Error(detail);
     }
-    set('ready', `Connected to the whisper.cpp server at ${baseUrl}`);
+    set('ready', 'Connected to whisper.cpp server');
   }
 
   let lastFailure = null;
