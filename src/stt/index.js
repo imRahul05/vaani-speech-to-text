@@ -55,6 +55,7 @@ export function createEngines(sttConfig, { factories = PROVIDERS } = {}) {
   const engines = new Map();
   for (const [id, factory] of Object.entries(factories)) {
     if (id === 'mock' && sttConfig.provider !== 'mock') continue;
+    if (id === 'whisper-local' && process.env.RENDER === 'true' && sttConfig.provider !== 'whisper-local') continue;
     try {
       engines.set(id, { id, provider: factory(sttConfig), setupError: null });
     } catch (err) {
